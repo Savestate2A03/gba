@@ -1,0 +1,9 @@
+build/
+*.gba
+*.elf
+*.map
+*.sav
+*.swp
+*.exe
+mgba/
+devkitPro MSYS2.lnk
