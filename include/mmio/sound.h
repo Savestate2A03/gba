@@ -208,6 +208,8 @@ typedef struct {
   writeonly reset                     : 1;
 } __attribute__((packed)) reg_sound4cnt_h_t;
 
+_STATIC_ASSERT_SIZE_BITS(reg_sound4cnt_h_t, 16);
+
 /* 0x04000080 - REG_SOUNDCNT_L (Sound 1-4 Output level and Stereo control).
  * Link: https://gbadev.net/gbadoc/registers.html#REG_SOUNDCNT_L */
 typedef struct {
@@ -258,7 +260,7 @@ typedef struct {
   snd_status_t snd3_status : 1;
   snd_status_t snd4_status : 1;
   padding(3);
-  reg master                 : 1;
+  reg master : 1;
   padding(8);
 } __attribute__((packed)) reg_soundcnt_x_t;
 
