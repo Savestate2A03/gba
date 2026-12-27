@@ -87,14 +87,14 @@ typedef struct {
 _STATIC_ASSERT_SIZE_BITS(reg_dispstat_t, 16);
 
 typedef struct {
-  priority_t priority             : 2;
-  tiledata_start_t tiledata_start : 2;
-  u16 _unused                     : 2;
-  u16 mosiac                      : 1;
-  color_pallete_t color_pallete   : 1;
-  u16 tiledata_map_start          : 5;
-  u16 screen_over                 : 1;
-  tilemap_size_t tilemap_size     : 2;
+  priority_t priority       : 2;
+  tiledata_start_t td_start : 2;
+  u16 _unused               : 2;
+  u16 mosiac                : 1;
+  color_pallete_t pallete   : 1;
+  u16 td_map_start          : 5;
+  u16 screen_over           : 1;
+  tilemap_size_t tm_sz      : 2;
 } __attribute__((packed)) reg_bgcnt_t;
 
 _STATIC_ASSERT_SIZE_BITS(reg_bgcnt_t, 16);
@@ -157,10 +157,10 @@ typedef struct {
 _STATIC_ASSERT_SIZE_BITS(reg_winin_t, 16);
 
 typedef struct {
-  u16 bg0_outside        : 1;
-  u16 bg1_outside        : 1;
-  u16 bg2_outside        : 1;
-  u16 bg3_outside        : 1;
+  u16 bg0_out            : 1;
+  u16 bg1_out            : 1;
+  u16 bg2_out            : 1;
+  u16 bg3_out            : 1;
   u16 sprites_win0       : 1;
   u16 blends_win0        : 1;
   u16 _unused_0          : 2;
@@ -176,10 +176,10 @@ typedef struct {
 _STATIC_ASSERT_SIZE_BITS(reg_winout_t, 16);
 
 typedef struct {
-  wo_u16 bg_size_x     : 4;
-  wo_u16 bg_size_y     : 4;
-  wo_u16 sprite_size_x : 4;
-  wo_u16 sprite_size_y : 4;
+  wo_u16 bg_sz_x     : 4;
+  wo_u16 bg_sz_y     : 4;
+  wo_u16 sprite_sz_x : 4;
+  wo_u16 sprite_sz_y : 4;
 } __attribute__((packed)) reg_mosaic_t;
 
 _STATIC_ASSERT_SIZE_BITS(reg_mosaic_t, 16);
@@ -192,29 +192,29 @@ typedef struct {
   u16 src_sprites     : 1;
   u16 src_backdrop    : 1;
   blend_mode_t mode   : 2;
-  u16 target_bg0      : 1;
-  u16 target_bg1      : 1;
-  u16 target_bg2      : 1;
-  u16 target_bg3      : 1;
-  u16 target_sprites  : 1;
-  u16 target_backdrop : 1;
+  u16 tgt_bg0         : 1;
+  u16 tgt_bg1         : 1;
+  u16 tgt_bg2         : 1;
+  u16 tgt_bg3         : 1;
+  u16 tgt_sprites     : 1;
+  u16 tgt_backdrop    : 1;
   u16 _unused         : 2;
 } __attribute__((packed)) reg_bldcnt_t;
 
 _STATIC_ASSERT_SIZE_BITS(reg_bldcnt_t, 16);
 
 typedef struct {
-  wo_u16 coeff_a : 5;
-  u16 _unused_0  : 3;
-  wo_u16 coeff_b : 5;
-  u16 _unused_1  : 3;
+  wo_u16 coff_a : 5;
+  u16 _unused_0 : 3;
+  wo_u16 coff_b : 5;
+  u16 _unused_1 : 3;
 } __attribute__((packed)) reg_bldalpha_t;
 
 _STATIC_ASSERT_SIZE_BITS(reg_bldalpha_t, 16);
 
 typedef struct {
-  wo_u16 fade_value : 5;
-  u16 _unused       : 11;
+  wo_u16 fade : 5;
+  u16 _unused : 11;
 } __attribute__((packed)) reg_bldy_t;
 
 _STATIC_ASSERT_SIZE_BITS(reg_bldy_t, 16);
