@@ -173,7 +173,7 @@ typedef struct {
   u16 _unused_1          : 2;
 } __attribute__((packed)) reg_winout_t;
 
-_STATIC_ASSERT_SIZE_BITS(reg_winin_t, 16);
+_STATIC_ASSERT_SIZE_BITS(reg_winout_t, 16);
 
 typedef struct {
   wo_u16 bg_size_x     : 4;
