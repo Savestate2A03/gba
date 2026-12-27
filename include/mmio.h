@@ -25,10 +25,10 @@ typedef enum : u16 {
 } priority_t;
 
 typedef enum : u16 {
-  TILEDATA_0x0000 = 0b00,
-  TILEDATA_0x4000 = 0b01,
-  TILEDATA_0x8000 = 0b10,
-  TILEDATA_0xC000 = 0b11,
+  TILEDATA_0000 = 0b00,
+  TILEDATA_4000 = 0b01,
+  TILEDATA_8000 = 0b10,
+  TILEDATA_C000 = 0b11,
 } tiledata_start_t;
 
 typedef enum : u16 {
@@ -37,14 +37,14 @@ typedef enum : u16 {
 } color_pallete_t;
 
 typedef enum : u16 {
-  TEXT_TILEMAP_32x32  = 0b00,
-  ROT_TILEMAP_16x16   = 0b00,
-  TEXT_TILEMAP_64x32  = 0b01,
-  ROT_TILEMAP_32x32   = 0b01,
-  TEXT_TILEMAP_32x64  = 0b10,
-  ROT_TILEMAP_64x64   = 0b10,
-  TEXT_TILEMAP_64x64  = 0b11,
-  ROT_TILEMAP_128x128 = 0b11,
+  TEXT_TILEMAP_32_32  = 0b00,
+  ROT_TILEMAP_16_16   = 0b00,
+  TEXT_TILEMAP_64_32  = 0b01,
+  ROT_TILEMAP_32_32   = 0b01,
+  TEXT_TILEMAP_32_64  = 0b10,
+  ROT_TILEMAP_64_64   = 0b10,
+  TEXT_TILEMAP_64_64  = 0b11,
+  ROT_TILEMAP_128_128 = 0b11,
 } tilemap_size_t;
 
 typedef enum : u16 {
