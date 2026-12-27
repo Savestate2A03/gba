@@ -259,10 +259,10 @@ typedef struct {
   /* 0x04000050 */ reg_bldcnt_t        bldcnt;
   /* 0x04000052 */ reg_bldalpha_t      bldalpha;
   /* 0x04000054 */ reg_bldy_t          bldy;
-} __attribute__((packed)) mmio_gfx_t;
+} __attribute__((packed)) mmio_display_t;
 
-_STATIC_ASSERT_SIZE_BYTES(mmio_gfx_t, 0x56);
+_STATIC_ASSERT_SIZE_BYTES(mmio_display_t, 0x56);
 
-extern volatile mmio_gfx_t GBA_MMIO_DISPLAY;
+extern volatile mmio_display_t GBA_MMIO_DISPLAY;
 
 #endif // GBA_H
