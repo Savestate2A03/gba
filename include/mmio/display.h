@@ -7,7 +7,7 @@
 #include "static_assert.h"
 #include "macros.h"
 
-// 0x04000000 - 0x04000054 - Graphics Hardware Registers 
+// 0x04000000 - 0x04000054 (Graphics Hardware Registers)
 
 typedef enum : reg {
   MODE_0 = 0b000,
@@ -90,14 +90,6 @@ typedef struct {
 } __attribute__((packed)) reg_dispstat_t;
 
 _STATIC_ASSERT_SIZE_BITS(reg_dispstat_t, 16);
-
-/* 0x04000006 - LCY / REG_VCOUNT.
- * Link: https://gbadev.net/gbadoc/registers.html#REG_VCOUNT */
-typedef struct {
-  readonly line : 16;
-} __attribute__((packed)) reg_vcount_t;
-
-_STATIC_ASSERT_SIZE_BITS(reg_vcount_t, 16);
 
 /* 0x04000008 - Background Registers.
  * Link: https://gbadev.net/gbadoc/registers.html#background-registers */
@@ -291,7 +283,7 @@ typedef struct {
   /* 0x04000000 */ reg_dispcnt_t  dispcnt;
   /* 0x04000002 */ padding_bytes(2);
   /* 0x04000004 */ reg_dispstat_t dispstat;
-  /* 0x04000006 */ reg_vcount_t   vcount;
+  /* 0x04000006 */ readonly       vcount;
   /* 0x04000008 */ reg_bgcnt_t    bg0cnt;
   /* 0x0400000A */ reg_bgcnt_t    bg1cnt;
   /* 0x0400000C */ reg_bgcnt_t    bg2cnt;

@@ -7,7 +7,7 @@
 #include "static_assert.h"
 #include "macros.h"
 
-// 0x04000060 - 0x040000A6 - Sound Controls 
+// 0x04000060 - 0x040000A6 (Sound Controls)
 
 typedef enum : reg {
   SWEEP_FREQ_INC = 0b0,
