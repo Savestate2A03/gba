@@ -316,6 +316,7 @@ typedef struct {
     } __attribute__((packed)) samples;
     reg32 raw : 32;
   };
+  #define SAMPLE(WAVE, N) ((WAVE).samples.s##N)
 } __attribute__((packed)) reg_wave_ram_t;
 
 _STATIC_ASSERT_SIZE_BITS(reg_wave_ram_t, 32);
@@ -360,18 +361,23 @@ typedef struct {
   /* 0x0400007A */ padding_bytes(2);
   /* 0x0400007C */ reg_sound4cnt_h_t sound4cnt_h;
   /* 0x0400007E */ padding_bytes(2);
-  /* 0x04000080 */ reg_soundcnt_l_t soundcnt_l;
-  /* 0x04000082 */ reg_soundcnt_h_t soundcnt_h;
-  /* 0x04000084 */ reg_soundcnt_x_t soundcnt_x;
+  /* 0x04000080 */ reg_soundcnt_l_t  soundcnt_l;
+  /* 0x04000082 */ reg_soundcnt_h_t  soundcnt_h;
+  /* 0x04000084 */ reg_soundcnt_x_t  soundcnt_x;
   /* 0x04000086 */ padding_bytes(2);
-  /* 0x04000088 */ reg_soundbias_t soundbias;
+  /* 0x04000088 */ reg_soundbias_t   soundbias;
   /* 0x0400008A */ padding_bytes(6);
-  /* 0x04000090 */ reg_wave_ram_t wave_ram0;
-  /* 0x04000094 */ reg_wave_ram_t wave_ram1;
-  /* 0x04000098 */ reg_wave_ram_t wave_ram2;
-  /* 0x0400009C */ reg_wave_ram_t wave_ram3;
-  /* 0x040000A0 */ reg_fifo_t fifo_a;
-  /* 0x040000A4 */ reg_fifo_t fifo_b;
+  union {
+    struct {
+  /* 0x04000090 */ reg_wave_ram_t    wave_ram0;
+  /* 0x04000094 */ reg_wave_ram_t    wave_ram1;
+  /* 0x04000098 */ reg_wave_ram_t    wave_ram2;
+  /* 0x0400009C */ reg_wave_ram_t    wave_ram3;
+    } __attribute__((packed));
+    reg_wave_ram_t                   wave_ram[4];
+  };
+  /* 0x040000A0 */ reg_fifo_t        fifo_a;
+  /* 0x040000A4 */ reg_fifo_t        fifo_b;
 } __attribute__((packed)) mmio_sound_t;
 
 _STATIC_ASSERT_SIZE_BYTES(mmio_sound_t, 0x48);
