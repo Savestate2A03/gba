@@ -62,7 +62,8 @@ DUMP        := $(NAME).dump
 ROM         := $(NAME).gba
 MAP         := $(NAME).map
 
-GBAFIX      := tools/gbafix/gbafix
+GBAFIXDIR   := tools/gbafix
+GBAFIX      := $(GBAFIXDIR)/gbafix
 
 # Source files
 # ------------
@@ -126,7 +127,7 @@ $(BUILDDIR)/%.cpp.o : $(SOURCEDIR)/%.cpp
 all: $(ROM)
 
 $(GBAFIX):
-	$(V)cd gbafix && make
+	$(V)cd $(GBAFIXDIR) && make
 
 $(ELF): $(OBJS)
 	@echo "  LD      $@"
@@ -147,7 +148,7 @@ dump: $(DUMP)
 clean:
 	@echo "  CLEAN"
 	$(V)$(RM) $(ROM) $(ELF) $(DUMP) $(MAP) $(BUILDDIR)
-	$(V)cd gbafix && make clean
+	$(V)cd $(GBAFIXDIR) && make clean
 
 # Include dependency files if they exist
 # --------------------------------------

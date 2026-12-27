@@ -1,0 +1,13 @@
+-std=gnu11
+-Wall
+-D__GBA__
+-mcpu=arm7tdmi
+-mtune=arm7tdmi
+-mthumb
+-mthumb-interwork
+-Iinclude
+-O3
+-ffunction-sections
+-fdata-sections
+--target=arm-none-eabi
+-IC:\devkitPro\devkitARM\arm-none-eabi\include

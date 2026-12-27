@@ -3,15 +3,13 @@
 
 #include <assert.h>
 
-#include "types.h"
-
 #define _BITS(x)  u8[(x) >> 3]
 #define _BYTES(x) u8[(x)]
 
 #define _STATIC_ASSERT_BITS_DIVISIBLE_BY_8(bits)        \
   static_assert(                                        \
     ((bits) & 0b111) == 0,                              \
-    "Expected bit count " #bits " to be divisible by 8" \
+    __FILE__ "Expected bit count " #bits " to be divisible by 8" \
   )
 
 #define _STATIC_ASSERT_SIZE_BITS(x, bits)               \
