@@ -37,14 +37,14 @@ typedef enum : u16 {
 } color_pallete_t;
 
 typedef enum : u16 {
-  TEXT_TILEMAP_32x32         = 0b00,
-  ROTATIONAL_TILEMAP_16x16   = 0b00,
-  TEXT_TILEMAP_64x32         = 0b01,
-  ROTATIONAL_TILEMAP_32x32   = 0b01,
-  TEXT_TILEMAP_32x64         = 0b10,
-  ROTATIONAL_TILEMAP_64x64   = 0b10,
-  TEXT_TILEMAP_64x64         = 0b11,
-  ROTATIONAL_TILEMAP_128x128 = 0b11,
+  TEXT_TILEMAP_32x32  = 0b00,
+  ROT_TILEMAP_16x16   = 0b00,
+  TEXT_TILEMAP_64x32  = 0b01,
+  ROT_TILEMAP_32x32   = 0b01,
+  TEXT_TILEMAP_32x64  = 0b10,
+  ROT_TILEMAP_64x64   = 0b10,
+  TEXT_TILEMAP_64x64  = 0b11,
+  ROT_TILEMAP_128x128 = 0b11,
 } tilemap_size_t;
 
 typedef enum : u16 {
