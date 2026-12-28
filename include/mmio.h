@@ -7,6 +7,7 @@
 #include "mmio/keypad.h"
 #include "mmio/serial.h"
 #include "mmio/sound.h"
+#include "mmio/system.h"
 #include "mmio/timer.h"
 
 #endif // MMIO_H
