@@ -1,7 +1,7 @@
 #ifndef SWI_H
 #define SWI_H
 
-/* Implementations can be found in src/asm/swi.s */
+/* Implementations can be found in src/asm/swi.s  */
 /* Reference: https://gbadev.net/gbadoc/bios.html */
 
 #include "types.h"
