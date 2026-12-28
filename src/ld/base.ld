@@ -12,5 +12,9 @@ GBA_MMIO_JOYBUS  = 0x04000140;
 GBA_MMIO_IR      = 0x04000200;
 GBA_MMIO_SYSTEM  = 0x04000300;
 
+GBA_PRAM = 0x05000000;
+GBA_VRAM = 0x06000000;
+GBA_OAM  = 0x07000000;
+
 /* This is not documented enough to include this (yet) */
 /* GBA_MMIO_SERIAL_PORT_MODE_AND_CNT = 0x04000134;     */
