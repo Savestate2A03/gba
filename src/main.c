@@ -1,8 +1,7 @@
 #include "mmio.h"
+#include "swi.h"
 
-// placeholder
-
-int main(void)
+int main(int argc, char *argv[])
 {
 
     for(;;) {};

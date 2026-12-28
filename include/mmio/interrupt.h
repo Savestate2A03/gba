@@ -90,7 +90,7 @@ typedef struct {
   reg dma1   : 1;
   reg dma2   : 1;
   reg dma3   : 1;
-  reg key    : 1;
+  reg keypad : 1;
   reg cart   : 1;
   padding(2);
 } __attribute__((packed)) reg_ir_t;
