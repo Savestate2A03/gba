@@ -125,10 +125,22 @@ typedef struct {
 _STATIC_ASSERT_SIZE_BITS(reg_waitcnt_t, 16);
 
 typedef struct {
+  // mask which interrupts are enabled/disabled
   /* 0x04000200 */ reg_ir_t ire;
+
+  // when an interrupt service routine gets called,
+  // check these flags to determine what called it.
+  // to keep yourself from servicing the wrong interrupt
+  // later, reset the flag(s) to 0 by writing a 1
   /* 0x04000202 */ reg_ir_t irf;
+
+  // use this register to control wait state settings
+  // and the prefetch buffer for ROM and SRAM
   /* 0x04000204 */ reg_waitcnt_t waitcnt;
+
   /* 0x04000206 */ padding_bytes(2);
+
+  // when off, all interrupts are disabled
   /* 0x04000208 */ reg_ime_t irme;
 } __attribute__((packed)) mmio_ir_t;
 

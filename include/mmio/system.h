@@ -32,6 +32,7 @@ typedef struct {
 _STATIC_ASSERT_SIZE_BITS(reg_haltcnt_t, 16);
 
 typedef struct {
+  // very little is known about this register
   /* 0x04000300 */ reg_haltcnt_t haltcnt;
 } __attribute__((packed)) mmio_system_t;
 
