@@ -3,6 +3,7 @@
 
 #include "mmio/display.h"
 #include "mmio/dma.h"
+#include "mmio/interrupt.h"
 #include "mmio/keypad.h"
 #include "mmio/serial.h"
 #include "mmio/sound.h"
